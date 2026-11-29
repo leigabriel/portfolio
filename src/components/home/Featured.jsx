@@ -105,19 +105,19 @@ export default function Featured({ navigate }) {
             <div className="pt-[clamp(4rem,9vw,7rem)]">
                 <div className="px-(--featured-pad)">
                     <div className="flex items-baseline justify-between gap-6" data-featured-meta>
-                        <p className="m-0 font-mono-custom text-[11px] uppercase tracking-[0.22em] sm:text-xs">
+                        <p className="m-0 font-mono-custom text-[clamp(11px,0.85vw,16px)] uppercase tracking-[0.22em]">
                             01. Posters
                         </p>
-                        <p className="m-0 font-mono-custom text-xs font-medium tracking-[0.01em] sm:text-[13px]">
+                        <p className="m-0 font-mono-custom text-[clamp(12px,0.9vw,17px)] font-medium tracking-[0.01em]">
                             Selected Posters
                         </p>
                     </div>
 
                     <div className="mt-8 sm:mt-10" data-featured-meta>
-                        <p className="m-0 font-mono-custom text-[11px] text-black/45 sm:text-xs">
+                        <p className="m-0 font-mono-custom text-[clamp(11px,0.85vw,16px)] text-black/45">
                             Discipline
                         </p>
-                        <p className="m-0 mt-1 font-mono-custom text-[11px] sm:text-xs">
+                        <p className="m-0 mt-1 font-mono-custom text-[clamp(11px,0.85vw,16px)]">
                             Graphic Design
                         </p>
                     </div>
@@ -149,40 +149,40 @@ export default function Featured({ navigate }) {
                     className="mt-[clamp(3.5rem,7vw,6rem)] px-(--featured-pad) pb-[clamp(4rem,10vw,7.5rem)]"
                     data-featured-task
                 >
-                    <p className="m-0 font-mono-custom text-[11px] uppercase tracking-[0.22em] text-black/40 sm:text-xs">
+                    <p className="m-0 font-mono-custom text-[clamp(11px,0.85vw,16px)] uppercase tracking-[0.22em] text-black/40">
                         .Task
                     </p>
 
                     <div className="mt-5 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
-                        <p className="m-0 max-w-[52ch] font-mono-custom text-[13px] leading-[1.7] text-black/75 sm:text-sm">
+                        <p className="m-0 max-w-[52ch] font-mono-custom text-[clamp(13px,1vw,19px)] leading-[1.7] text-black/75">
                             A selection of poster work exploring typographic hierarchy, image
                             treatment, and editorial composition across manga, music, and personal
                             projects.
                         </p>
 
                         <div className="flex items-end justify-between gap-6 md:justify-end">
-                            <dl className="m-0 grid grid-cols-3 gap-x-5 sm:gap-x-10">
+                            <dl className="m-0 grid grid-cols-3 gap-x-5 sm:gap-x-10 2xl:gap-x-14">
                                 <div>
-                                    <dt className="font-mono-custom text-[11px] text-black/45 sm:text-xs">
+                                    <dt className="font-mono-custom text-[clamp(11px,0.85vw,16px)] text-black/45">
                                         Project
                                     </dt>
-                                    <dd className="m-0 mt-1.5 font-mono-custom text-[11px] leading-[1.4] tracking-[0.02em] sm:text-xs">
+                                    <dd className="m-0 mt-1.5 font-mono-custom text-[clamp(11px,0.85vw,16px)] leading-[1.4] tracking-[0.02em]">
                                         Poster Series
                                     </dd>
                                 </div>
                                 <div>
-                                    <dt className="font-mono-custom text-[11px] text-black/45 sm:text-xs">
+                                    <dt className="font-mono-custom text-[clamp(11px,0.85vw,16px)] text-black/45">
                                         Focus
                                     </dt>
-                                    <dd className="m-0 mt-1.5 font-mono-custom text-[11px] leading-[1.4] tracking-[0.02em] sm:text-xs">
+                                    <dd className="m-0 mt-1.5 font-mono-custom text-[clamp(11px,0.85vw,16px)] leading-[1.4] tracking-[0.02em]">
                                         Typography
                                     </dd>
                                 </div>
                                 <div>
-                                    <dt className="font-mono-custom text-[11px] text-black/45 sm:text-xs">
+                                    <dt className="font-mono-custom text-[clamp(11px,0.85vw,16px)] text-black/45">
                                         Year
                                     </dt>
-                                    <dd className="m-0 mt-1.5 font-mono-custom text-[11px] leading-[1.4] tracking-[0.02em] sm:text-xs">
+                                    <dd className="m-0 mt-1.5 font-mono-custom text-[clamp(11px,0.85vw,16px)] leading-[1.4] tracking-[0.02em]">
                                         2026
                                     </dd>
                                 </div>
@@ -195,7 +195,7 @@ export default function Featured({ navigate }) {
                                     navigate?.('projects', { tab: 1 })
                                 }}
                                 aria-label="View all poster designs"
-                                className="group -mr-1 inline-flex h-12 w-12 shrink-0 items-center justify-center text-black transition-transform duration-300 hover:translate-x-0.5 hover:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                                className="group -mr-1 inline-flex h-12 w-12 shrink-0 2xl:h-16 2xl:w-16 items-center justify-center text-black transition-transform duration-300 hover:translate-x-0.5 hover:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
                             >
                                 <svg
                                     viewBox="0 0 24 24"
@@ -203,7 +203,7 @@ export default function Featured({ navigate }) {
                                     stroke="currentColor"
                                     strokeWidth="1.25"
                                     aria-hidden="true"
-                                    className="h-9 w-9"
+                                    className="h-9 w-9 2xl:h-12 2xl:w-12"
                                 >
                                     <path d="m7 7 10 10M17 8v9H8" />
                                 </svg>
