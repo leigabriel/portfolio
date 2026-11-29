@@ -253,7 +253,6 @@ export default function App() {
                         className="m-0 font-title text-[clamp(3rem,12vw,10rem)] leading-[1.05] text-white"
                     />
                 </div>
-                <span className="absolute inset-x-0 bottom-0 h-1.5 bg-[#ffea00]" />
             </div>
             {page === 'home' && <Home setIsMenuOpen={setIsMenuOpen} contactRef={contactRef} navigate={navigate} />}
             <Suspense fallback={null}>
