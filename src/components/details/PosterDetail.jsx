@@ -1,10 +1,15 @@
+import { useRef } from 'react'
 import Header from '../layout/Header'
+import useScrollFx from '../../hooks/useScrollFx'
 
 export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
+    const pageRef = useRef(null)
+    useScrollFx(pageRef, [poster?.id])
+
     if (!poster) return null
 
     return (
-        <main className="bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
+        <main ref={pageRef} className="bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
 
             <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="dark" />
 
@@ -16,14 +21,14 @@ export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
                 >
                     ← View All Works
                 </button>
-                <h1 className="poster-detail-title font-title leading-none">
+                <h1 data-title className="poster-detail-title font-title leading-none">
                     {poster.title}
                 </h1>
             </header>
 
             <div className="flex-1 px-5 sm:px-8 md:px-12 pb-12 sm:pb-16">
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
-                    <div className="flex-1 min-w-0 flex flex-col gap-4">
+                    <div data-reveal className="flex-1 min-w-0 flex flex-col gap-4">
                         <div className="flex items-center gap-3">
                             <span className="text-sm tracking-widest uppercase text-black/60">{poster.year}</span>
                         </div>
@@ -38,7 +43,7 @@ export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
                         </div>
                     </div>
 
-                    <div className="w-full lg:w-[55%] shrink-0">
+                    <div data-clip className="w-full lg:w-[55%] shrink-0 overflow-hidden">
                         <img
                             src={poster.img}
                             decoding="async"

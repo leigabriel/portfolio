@@ -56,9 +56,9 @@ export default function Featured({ navigate }) {
 
                 gsap.fromTo(
                     grid.querySelectorAll('img'),
-                    { scale: 1.045 },
+                    { scale: 1.2 },
                     {
-                        scale: 1,
+                        scale: 1.12,
                         ease: 'none',
                         stagger: 0.04,
                         scrollTrigger: {
@@ -70,6 +70,19 @@ export default function Featured({ navigate }) {
                     }
                 )
             }
+
+            // Images are oversized inside their masks and drift against the scroll.
+            grid?.querySelectorAll('[data-featured-tile]').forEach((tile, i) => {
+                gsap.fromTo(
+                    tile.querySelector('img'),
+                    { yPercent: i % 2 ? -5 : -8 },
+                    {
+                        yPercent: i % 2 ? 5 : 8,
+                        ease: 'none',
+                        scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+                    }
+                )
+            })
 
             const task = section.querySelector('[data-featured-task]')
             if (task) {
