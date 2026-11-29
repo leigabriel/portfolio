@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-const MAX_RENDER_DPR = 2;
+const MAX_RENDER_DPR = 1.5;
 // The paper path is expensive to simulate, so keep the last result across page
 // remounts instead of recomputing it every time the home page is revisited.
 let paperPathCache = null;
