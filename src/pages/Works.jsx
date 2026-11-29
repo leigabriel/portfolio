@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Header from '../components/layout/Header'
 import { playSfx } from '../lib/sfx'
 import { assetUrl } from '../lib/assets'
+import useScrollFx from '../hooks/useScrollFx'
 import { posterProjects, webProjects, motionProjects } from '../data'
 const WorksKeychain = lazy(() => import('../components/works/WorksKeychain'))
 
@@ -79,6 +80,8 @@ function MotionPreview({ src, poster, title, className = '' }) {
 
 export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab }) {
     const showKeychain = useMediaQuery('(min-width: 768px)')
+    const pageRef = useRef(null)
+    useScrollFx(pageRef)
     const [settledTab, setSettledTab] = useState(null)
     const initialTab = useRef(activeTab)
     const tabRefs = useRef([])
@@ -109,7 +112,7 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
     }
 
     return (
-        <main className="bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
+        <main ref={pageRef} className="bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
             <style>{`
                 .projects-content {
                     position: relative;
@@ -241,7 +244,7 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
             <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="dark" />
 
             <header className="flex items-end justify-between px-5 sm:px-8 md:px-12 pt-20 sm:pt-24 pb-10 sm:pb-12">
-                <h1 className="projects-title font-title leading-none">
+                <h1 data-title className="projects-title font-title leading-none">
                     Works
                 </h1>
             </header>

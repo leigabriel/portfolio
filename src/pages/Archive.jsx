@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Header from '../components/layout/Header'
 import { assetUrl } from '../lib/assets'
+import useScrollFx from '../hooks/useScrollFx'
 
 const Footer = lazy(() => import('../components/layout/Footer'))
 
@@ -95,6 +96,8 @@ const archiveItems = [
 export default function Archive({ setIsMenuOpen, navigate }) {
     const [selected, setSelected] = useState(null)
     const contactRef = useRef(null)
+    const pageRef = useRef(null)
+    useScrollFx(pageRef)
 
     useEffect(() => {
         if (!selected) return undefined
@@ -107,7 +110,7 @@ export default function Archive({ setIsMenuOpen, navigate }) {
     }, [selected])
 
     return (
-        <main className="relative min-h-screen bg-white text-black overflow-x-hidden">
+        <main ref={pageRef} className="relative min-h-screen bg-white text-black overflow-x-hidden">
             <style>{`
                 @keyframes archiveCellIn {
                     from { opacity: 0; transform: translateY(10px); }
@@ -123,13 +126,13 @@ export default function Archive({ setIsMenuOpen, navigate }) {
                 <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="dark" />
 
                 <header className="flex items-end justify-between px-5 sm:px-8 md:px-12 pt-20 sm:pt-24 pb-10 sm:pb-12">
-                    <h1 className="archive-title font-title leading-none">Archive</h1>
+                    <h1 data-title className="archive-title font-title leading-none">Archive</h1>
                 </header>
 
                 <section className="px-5 sm:px-8 md:px-12 pb-16 sm:pb-24">
                     <ol className="m-0 grid list-none grid-cols-2 gap-x-[clamp(0.75rem,1.6vw,1.25rem)] gap-y-[clamp(1.25rem,3vw,2.5rem)] p-0 sm:grid-cols-3 lg:grid-cols-5">
                         {archiveItems.map((item, index) => (
-                            <li key={item.title} className="m-0 p-0">
+                            <li key={item.title} data-lag={[0, 28, 12][index % 3]} className="m-0 p-0">
                                 <button
                                     type="button"
                                     onClick={() => setSelected(item)}

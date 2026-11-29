@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { ReactLenis } from 'lenis/react'
+import { gsap } from 'gsap'
 import Home from './pages/Home'
 import { posterProjects, webProjects, motionProjects } from './data'
 
@@ -25,6 +26,7 @@ const DETAIL_DESTINATIONS = ['poster-detail', 'web-detail', 'motion-detail']
 const COLLECTIONS = { web: webProjects, poster: posterProjects, motion: motionProjects }
 const DETAIL_TAB = { web: 0, poster: 1, motion: 2 }
 const KNOWN_PATH_RE = /^\/(?:index\.html)?$/i
+const PAGE_LABELS = { home: 'Home', about: 'About', projects: 'Works', archive: 'Archive', notfound: '404' }
 const MEDIA_SELECTOR = 'img, video, audio, canvas, picture, source'
 
 function safeDecode(value) {
@@ -77,8 +79,13 @@ export default function App() {
     const contactRef = useRef(null)
     const routeRef = useRef(route)
     const worksTabRef = useRef(worksTab)
+    const lenisRef = useRef(null)
+    const curtainRef = useRef(null)
+    const labelRef = useRef(null)
+    const transitionRef = useRef({ timeline: null, pending: null })
+    const changeRouteRef = useRef(null)
 
-    const settleRoute = useCallback((next) => {
+    const settleRoute = useCallback((next, instant = false) => {
         const fromDetail = routeRef.current.page.endsWith('-detail')
         const stayingOnWorks = routeRef.current.page === 'projects'
         const requestedTab = next.page === 'projects' && Number.isInteger(next.tab) ? next.tab : null
@@ -95,8 +102,68 @@ export default function App() {
             return
         }
         const revealTab = next.page === 'projects' && fromDetail && worksTabRef.current !== null
-        if (!revealTab) setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50)
+        if (!revealTab) {
+            if (instant) {
+                lenisRef.current?.lenis?.scrollTo(0, { immediate: true, force: true })
+                window.scrollTo(0, 0)
+            } else setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 50)
+        }
     }, [])
+
+    // Page change: a dark curtain wipes up over the old page, the route swaps
+    // underneath it, then the curtain lifts away to reveal the new page.
+    const changeRoute = useCallback((next) => {
+        const state = transitionRef.current
+        const samePage = routeRef.current.page === next.page && !next.contact
+        const curtain = curtainRef.current
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+        if (state.timeline) {
+            state.pending = next
+            return
+        }
+        if (samePage || next.contact || reduceMotion || !curtain) {
+            settleRoute(next)
+            return
+        }
+
+        const label = labelRef.current
+        const title = next.project?.title || PAGE_LABELS[next.page] || ''
+        label.textContent = title
+        const lenis = lenisRef.current?.lenis
+        lenis?.stop()
+
+        const timeline = gsap.timeline({
+            onComplete: () => {
+                state.timeline = null
+                lenis?.start()
+                gsap.set(curtain, { visibility: 'hidden', pointerEvents: 'none' })
+                if (state.pending) {
+                    const queued = state.pending
+                    state.pending = null
+                    changeRouteRef.current?.(queued)
+                }
+            },
+        })
+        state.timeline = timeline
+        timeline
+            .set(curtain, { visibility: 'visible', pointerEvents: 'auto', yPercent: 100 })
+            .set(label, { yPercent: 110, opacity: 1 })
+            .to(curtain, { yPercent: 0, duration: 0.65, ease: 'power4.inOut' })
+            .to(label, { yPercent: 0, duration: 0.5, ease: 'power3.out' }, '-=0.25')
+            .call(() => {
+                const target = state.pending || next
+                state.pending = null
+                settleRoute(target, true)
+            })
+            .to({}, { duration: 0.28 })
+            .to(label, { yPercent: -110, duration: 0.35, ease: 'power2.in' })
+            .to(curtain, { yPercent: -100, duration: 0.7, ease: 'power4.inOut' }, '-=0.1')
+    }, [settleRoute])
+
+    useEffect(() => {
+        changeRouteRef.current = changeRoute
+    }, [changeRoute])
 
     const navigate = useCallback((dest, data) => {
         setIsMenuOpen(false)
@@ -111,8 +178,8 @@ export default function App() {
         const hash = hashForRoute(next)
         const target = routeRef.current.page === 'notfound' ? `/${hash}` : hash
         if (window.location.pathname + window.location.hash !== target) window.history.pushState(next, '', target)
-        settleRoute(next)
-    }, [settleRoute])
+        changeRoute(next)
+    }, [changeRoute])
 
     useEffect(() => {
         worksTabRef.current = worksTab
@@ -147,11 +214,11 @@ export default function App() {
     useEffect(() => {
         const handleHistory = () => {
             setIsMenuOpen(false)
-            settleRoute(parseRoute())
+            changeRoute(parseRoute())
         }
         window.addEventListener('popstate', handleHistory)
         return () => window.removeEventListener('popstate', handleHistory)
-    }, [settleRoute])
+    }, [changeRoute])
 
     const { page, project: selectedProject } = route
 
@@ -171,8 +238,23 @@ export default function App() {
     return (
         <ReactLenis
             root
+            ref={lenisRef}
             options={lenisOptions}
         >
+            <div
+                ref={curtainRef}
+                aria-hidden="true"
+                className="fixed inset-0 z-[300] flex items-center justify-center overflow-hidden bg-[#212121]"
+                style={{ visibility: 'hidden', pointerEvents: 'none' }}
+            >
+                <div className="overflow-hidden px-6">
+                    <p
+                        ref={labelRef}
+                        className="m-0 font-title text-[clamp(3rem,12vw,10rem)] leading-[1.05] text-white"
+                    />
+                </div>
+                <span className="absolute inset-x-0 bottom-0 h-1.5 bg-[#ffea00]" />
+            </div>
             {page === 'home' && <Home setIsMenuOpen={setIsMenuOpen} contactRef={contactRef} navigate={navigate} />}
             <Suspense fallback={null}>
             {page === 'about' && <About setIsMenuOpen={setIsMenuOpen} navigate={navigate} />}

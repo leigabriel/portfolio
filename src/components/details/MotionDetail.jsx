@@ -1,10 +1,15 @@
+import { useRef } from 'react'
 import Header from '../layout/Header'
+import useScrollFx from '../../hooks/useScrollFx'
 
 export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
+    const pageRef = useRef(null)
+    useScrollFx(pageRef, [project?.id])
+
     if (!project) return null
 
     return (
-        <main className="bg-[#212121] min-h-screen text-white flex flex-col overflow-x-hidden">
+        <main ref={pageRef} className="bg-[#212121] min-h-screen text-white flex flex-col overflow-x-hidden">
 
             <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="light" />
 
@@ -16,14 +21,14 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                 >
                     ← View All Works
                 </button>
-                <h1 className="motion-detail-title font-title leading-none">
+                <h1 data-title className="motion-detail-title font-title leading-none">
                     {project.title}
                 </h1>
             </header>
 
             <div className="flex-1 px-5 sm:px-8 md:px-12 pb-12 sm:pb-16">
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
-                    <div className="flex-1 min-w-0 flex flex-col gap-4">
+                    <div data-reveal className="flex-1 min-w-0 flex flex-col gap-4">
                         <span className="text-[11px] tracking-[0.2em] uppercase text-white/65">{project.year}</span>
                         <div className="w-16 h-px bg-white/10"></div>
                         <div>
@@ -36,7 +41,7 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                         </div>
                     </div>
 
-                    <div className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto">
+                    <div data-clip className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden">
                         <video
                             src={project.video}
                             poster={project.poster}
