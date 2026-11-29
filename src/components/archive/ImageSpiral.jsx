@@ -19,7 +19,8 @@ const SETTINGS = {
 
 const BASE_CAMERA_Z = 8
 const MAX_CAMERA_Z = 24
-const MAX_PIXEL_RATIO = 2
+const MAX_PIXEL_RATIO = 1.5
+const MAX_ANISOTROPY = 4
 const CLICK_SLOP = 8
 
 const vertexShader = `
@@ -121,7 +122,7 @@ export default function ImageSpiral({ items, onSelect, onUnsupported }) {
                 (texture) => {
                     if (disposed) return
                     texture.colorSpace = THREE.SRGBColorSpace
-                    texture.anisotropy = maxAnisotropy
+                    texture.anisotropy = Math.min(maxAnisotropy, MAX_ANISOTROPY)
                     entry.material.uniforms.uLoaded.value = 1
                     renderer.render(scene, camera)
                 },
@@ -167,7 +168,10 @@ export default function ImageSpiral({ items, onSelect, onUnsupported }) {
         }
         resize()
 
+        // Skip all work while the canvas is offscreen or the tab is hidden.
+        let inView = true
         const tick = () => {
+            if (!inView || document.hidden) return
             const delta = gsap.ticker.deltaRatio()
             const ease = 1 - Math.pow(1 - SETTINGS.smoothing, delta)
 
@@ -192,6 +196,11 @@ export default function ImageSpiral({ items, onSelect, onUnsupported }) {
         }
 
         gsap.ticker.add(tick)
+
+        const visibilityObserver = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting
+        })
+        visibilityObserver.observe(container)
 
         const scrollObserver = Observer.create({
             target: canvas,
@@ -272,6 +281,7 @@ export default function ImageSpiral({ items, onSelect, onUnsupported }) {
             disposed = true
             scrollObserver.kill()
             gsap.ticker.remove(tick)
+            visibilityObserver.disconnect()
             resizeObserver.disconnect()
             window.removeEventListener('resize', resize)
             canvas.removeEventListener('pointerdown', handlePointerDown)

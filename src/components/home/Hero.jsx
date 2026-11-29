@@ -22,7 +22,7 @@ const SPIN_DECAY = 0.94
 // How quickly the applied spin catches up to the impulse, so a single wheel
 // notch accelerates the ring smoothly instead of kicking it.
 const SPIN_EASE = 0.2
-const MAX_DPR = 2
+const MAX_DPR = 1.5
 const BACK_FILL = '#212121'
 
 const SLICES_MAX = 120
