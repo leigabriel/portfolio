@@ -5,13 +5,34 @@ import Home from './pages/Home'
 import { posterProjects, webProjects, motionProjects } from './data'
 
 // Everything except the home page is split into its own chunk.
-const About = lazy(() => import('./pages/About'))
-const Works = lazy(() => import('./pages/Works'))
-const Archive = lazy(() => import('./pages/Archive'))
-const NotFound = lazy(() => import('./pages/NotFound'))
-const PosterDetail = lazy(() => import('./components/details/PosterDetail'))
-const WebDetail = lazy(() => import('./components/details/WebDetail'))
-const MotionDetail = lazy(() => import('./components/details/MotionDetail'))
+const loadAbout = () => import('./pages/About')
+const loadWorks = () => import('./pages/Works')
+const loadArchive = () => import('./pages/Archive')
+const loadNotFound = () => import('./pages/NotFound')
+const loadPosterDetail = () => import('./components/details/PosterDetail')
+const loadWebDetail = () => import('./components/details/WebDetail')
+const loadMotionDetail = () => import('./components/details/MotionDetail')
+
+const About = lazy(loadAbout)
+const Works = lazy(loadWorks)
+const Archive = lazy(loadArchive)
+const NotFound = lazy(loadNotFound)
+const PosterDetail = lazy(loadPosterDetail)
+const WebDetail = lazy(loadWebDetail)
+const MotionDetail = lazy(loadMotionDetail)
+
+// Page chunks to fetch while the transition curtain covers the screen, so the
+// curtain never lifts onto an empty page while a chunk is still downloading.
+const PAGE_LOADERS = {
+    about: loadAbout,
+    projects: loadWorks,
+    archive: loadArchive,
+    notfound: loadNotFound,
+    'poster-detail': loadPosterDetail,
+    'web-detail': loadWebDetail,
+    'motion-detail': loadMotionDetail,
+}
+const PRELOAD_TIMEOUT_MS = 6000
 const Menu = lazy(() => import('./components/layout/Menu'))
 
 const SITE_TITLE = 'Lei Gabriel | Web Developer & Graphic Designer'
@@ -127,6 +148,10 @@ export default function App() {
             return
         }
 
+        const preload = Promise.race([
+            Promise.resolve(PAGE_LOADERS[next.page]?.()).catch(() => {}),
+            new Promise((resolve) => setTimeout(resolve, PRELOAD_TIMEOUT_MS)),
+        ])
         const label = labelRef.current
         const title = next.project?.title || PAGE_LABELS[next.page] || ''
         label.textContent = title
@@ -151,6 +176,10 @@ export default function App() {
             .set(label, { yPercent: 110, opacity: 1 })
             .to(curtain, { yPercent: 0, duration: 0.65, ease: 'power4.inOut' })
             .to(label, { yPercent: 0, duration: 0.5, ease: 'power3.out' }, '-=0.25')
+            .call(() => {
+                timeline.pause()
+                preload.then(() => timeline.play())
+            })
             .call(() => {
                 const target = state.pending || next
                 state.pending = null
