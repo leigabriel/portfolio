@@ -1,12 +1,17 @@
-export function registerSW() {
+// The service worker was removed. Unregister any copy a returning visitor
+// still has and drop its caches. Safe to delete once old installs have aged out.
+export function removeSW() {
     if (!('serviceWorker' in navigator)) return
-    if (import.meta.env.DEV) return
 
     navigator.serviceWorker
-        .register('/sw.js', { scope: '/', updateViaCache: 'none' })
-        .then((reg) => {
-            reg.update().catch(() => {})
-            setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000)
-        })
-        .catch((err) => console.error('[SW] Registration failed:', err))
+        .getRegistrations()
+        .then((registrations) => registrations.forEach((reg) => reg.unregister()))
+        .catch(() => {})
+
+    if ('caches' in window) {
+        caches
+            .keys()
+            .then((keys) => keys.filter((key) => key.startsWith('lei-')).forEach((key) => caches.delete(key)))
+            .catch(() => {})
+    }
 }
