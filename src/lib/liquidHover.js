@@ -38,7 +38,7 @@ vec2 fit(vec2 px) {
         ? (ra > ta ? vec2(ra / ta, 1.0) : vec2(1.0, ta / ra))
         : (ra > ta ? vec2(1.0, ta / ra) : vec2(ra / ta, 1.0));
     uv = (uv - 0.5) * s + 0.5;
-    return vec2(uv.x, 1.0 - uv.y);
+    return uv; // texture is uploaded unflipped, so v = 0 is already the image top
 }
 
 vec4 sampleTex(vec2 uv) {
@@ -229,7 +229,13 @@ function begin(host, event) {
         active.hovering = true
         return
     }
-    if (active) active.hovering = false
+    // One canvas is shared, so hand it over cleanly: the previous image is
+    // restored right away instead of fading out while the canvas moves.
+    if (active) {
+        active.dead = true
+        cancelAnimationFrame(active.raf)
+        finish(active)
+    }
 
     const entry = loadTexture(img.currentSrc)
     if (entry.failed) return
