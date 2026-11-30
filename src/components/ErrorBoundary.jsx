@@ -21,7 +21,7 @@ export default class ErrorBoundary extends Component {
         if (this.props.fallback !== undefined) return this.props.fallback
 
         return (
-            <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-[#ffea00] px-6 text-center text-black">
+            <main className="keep-scheme flex min-h-dvh flex-col items-center justify-center gap-6 bg-[#ffea00] px-6 text-center text-black">
                 <h1 className="font-title text-4xl sm:text-6xl">Something went wrong</h1>
                 <p className="text-xs uppercase tracking-widest text-black/70">
                     The page could not be displayed.

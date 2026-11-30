@@ -287,7 +287,7 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
     }, [modelOpacity, watchRef])
 
     return (
-        <section ref={sectionRef} className="relative z-0 bg-[#ffea00] w-full h-dvh min-h-125 flex flex-col overflow-hidden text-black">
+        <section ref={sectionRef} className="keep-scheme relative z-0 bg-[#ffea00] w-full h-dvh min-h-125 flex flex-col overflow-hidden text-black">
             <style>{`
     @keyframes fadeSlideIn {
         from { opacity: 0; transform: translateY(20px); }

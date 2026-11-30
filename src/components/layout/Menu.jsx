@@ -236,7 +236,7 @@ export default function Menu({ setIsMenuOpen, navigate }) {
                 aria-modal="true"
                 aria-label="Site menu"
             >
-                <div className={`menu-panel h-full bg-[#FFEA00] flex flex-col justify-between overflow-y-auto p-5 sm:p-8 md:p-10${closing ? ' out' : ''}`}>
+                <div className={`keep-scheme menu-panel h-full bg-[#FFEA00] flex flex-col justify-between overflow-y-auto p-5 sm:p-8 md:p-10${closing ? ' out' : ''}`}>
 
                 <div className="menu-item flex justify-between items-center w-full border-b border-black/10 pb-4">
                     <button

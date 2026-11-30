@@ -19,7 +19,7 @@ export default function Header({ setIsMenuOpen, navigate, variant = 'light', cla
     const [hovered, setHovered] = useState(null)
     const headerVisible = useHoverHide()
 
-    const isLight = variant === 'light'
+    const isLight = variant !== 'never-light' // dark mode: light text on every page
     const textColor = isLight ? '#fff' : '#000'
     const hoverBg = isLight ? '#fff' : '#000'
     const hoverText = isLight ? '#000' : '#fff'

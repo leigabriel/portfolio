@@ -36,6 +36,33 @@
 :root {
     --font-body: 'JetBrains Mono', monospace;
     --font-title: 'Bonny', serif;
+    --page-bg: #212121;
+    color-scheme: dark;
+}
+
+/* Dark mode: Tailwind's black and white swap, so every existing text-black,
+   bg-white, border-black/xx utility flips with one change. Surfaces that keep
+   their original (light-on-dark or dark-on-yellow) look opt out with .keep-scheme. */
+:root {
+    --color-black: #ffffff;
+    --color-white: #212121;
+}
+
+.keep-scheme {
+    --color-black: #000000;
+    --color-white: #ffffff;
+}
+
+/* Inherited text colour is a computed value, so reset it too. Kept in the
+   components layer so an explicit text-* utility on the same element still wins. */
+@layer components {
+    .keep-scheme {
+        color: #000000;
+    }
+}
+
+body {
+    background: var(--page-bg);
 }
 
 html {
@@ -214,7 +241,7 @@ html::-webkit-scrollbar {
 }
 
 .dotted-line {
-    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.5) 1.5px, transparent 1.5px);
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px);
     background-size: 8px 8px;
     height: 3px;
     width: 100%;

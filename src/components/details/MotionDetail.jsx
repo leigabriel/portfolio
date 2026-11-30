@@ -9,7 +9,7 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
     if (!project) return null
 
     return (
-        <main ref={pageRef} className="bg-[#212121] min-h-screen text-white flex flex-col overflow-x-hidden">
+        <main ref={pageRef} className="keep-scheme bg-[#212121] min-h-screen text-white flex flex-col overflow-x-hidden">
 
             <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="light" />
 
@@ -35,7 +35,7 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                             <h3 className="text-[11px] tracking-[0.2em] uppercase text-white/65 mb-3">About</h3>
                             <div className="flex flex-col gap-3">
                                 {project.description.split('\n\n').map((paragraph, i) => (
-                                    <p key={i} className="text-sm leading-relaxed text-white/70">{paragraph}</p>
+                                    <p key={i} data-scrub className="text-sm leading-relaxed text-white/70">{paragraph}</p>
                                 ))}
                             </div>
                         </div>

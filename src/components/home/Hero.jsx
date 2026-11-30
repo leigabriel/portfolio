@@ -23,7 +23,7 @@ const SPIN_DECAY = 0.94
 // notch accelerates the ring smoothly instead of kicking it.
 const SPIN_EASE = 0.2
 const MAX_DPR = 1.5
-const BACK_FILL = '#212121'
+const BACK_FILL = '#363636'
 
 const SLICES_MAX = 120
 const SLICES_MIN = 48
@@ -299,8 +299,8 @@ export default function Hero() {
                     min-height: 500px;
                     overflow: hidden;
                     background:
-                        radial-gradient(ellipse 32% 5% at 50% 90%, rgba(0, 0, 0, 0.12), transparent),
-                        radial-gradient(circle at 50% 35%, #ffffff, #e9e5df);
+                        radial-gradient(ellipse 32% 5% at 50% 90%, rgba(0, 0, 0, 0.35), transparent),
+                        radial-gradient(circle at 50% 35%, #2c2c2c, #212121);
                 }
 
                 .spotlight-canvas {
@@ -326,7 +326,7 @@ export default function Hero() {
                     font-family: 'Tritopani', serif;
                     font-size: clamp(4rem, 4vw, 20rem);
                     line-height: 1;
-                    color: #000;
+                    color: #fff;
                     white-space: nowrap;
                     pointer-events: none;
                     user-select: none;

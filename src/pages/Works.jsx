@@ -251,7 +251,7 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
 
             <div className="w-full text-black mt-auto flex flex-col pt-6 sm:pt-12">
 
-                <div ref={(el) => { tabRefs.current[0] = el }} className="folder-tab bg-[#b3b3b3] w-full relative z-10">
+                <div ref={(el) => { tabRefs.current[0] = el }} className="keep-scheme folder-tab bg-[#b3b3b3] w-full relative z-10">
                     <button type="button" onClick={() => handleTabClick(0)} aria-expanded={activeTab === 0} aria-controls="works-folder-0" className="tab-btn group">
                         <span className="folder-index">01</span>
                         <h2 className="folder-title projects-section-title font-title transition-transform duration-500 md:group-hover:translate-x-3">Web Projects</h2>
@@ -311,7 +311,7 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
                     <div className="folder-spacer" aria-hidden="true"></div>
                 </div>
 
-                <div ref={(el) => { tabRefs.current[1] = el }} className="folder-tab folder-tab--2 bg-[#212121] text-white w-full relative z-20">
+                <div ref={(el) => { tabRefs.current[1] = el }} className="keep-scheme folder-tab folder-tab--2 bg-[#333333] text-white w-full relative z-20">
                     <button type="button" onClick={() => handleTabClick(1)} aria-expanded={activeTab === 1} aria-controls="works-folder-1" className="tab-btn group">
                         <span className="folder-index">02</span>
                         <h2 className="folder-title projects-section-title font-title transition-transform duration-500 md:group-hover:translate-x-3">Poster Design</h2>
@@ -375,7 +375,7 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
                     <div className="folder-spacer" aria-hidden="true"></div>
                 </div>
 
-                <div ref={(el) => { tabRefs.current[2] = el }} className="folder-tab folder-tab--3 bg-[#ffff00] w-full relative z-30">
+                <div ref={(el) => { tabRefs.current[2] = el }} className="keep-scheme folder-tab folder-tab--3 bg-[#ffff00] w-full relative z-30">
                     <button type="button" onClick={() => handleTabClick(2)} aria-expanded={activeTab === 2} aria-controls="works-folder-2" className="tab-btn group">
                         <span className="folder-index">03</span>
                         <h2 className="folder-title projects-section-title font-title transition-transform duration-500 md:group-hover:translate-x-3">Motion Design</h2>

@@ -44,7 +44,7 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
                             <h3 className="text-[11px] tracking-[0.2em] uppercase text-black/60 mb-3">Overview</h3>
                             <div className="flex flex-col gap-3">
                                 {project.description.split('\n\n').map((paragraph, i) => (
-                                    <p key={i} className="text-sm leading-relaxed text-black/70">{paragraph}</p>
+                                    <p key={i} data-scrub className="text-sm leading-relaxed text-black/70">{paragraph}</p>
                                 ))}
                             </div>
                         </div>
@@ -76,7 +76,7 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
                         )}
                     </div>
 
-                    <div data-clip className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden">
+                    <div data-clip data-liquid className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden">
                         <img
                             src={project.img}
                             alt={`${project.title} website preview`}

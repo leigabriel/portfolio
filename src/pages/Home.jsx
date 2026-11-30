@@ -12,7 +12,7 @@ const PAPER_CLASS = 'aspect-4/3 bg-[#212121] sm:aspect-auto sm:min-h-screen'
 
 export default function Home({ setIsMenuOpen, contactRef, navigate }) {
     return (
-        <main className="home-cursor relative bg-black min-h-screen">
+        <main className="home-cursor relative bg-white min-h-screen">
             <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="dark" className="w-full" />
             <div className="relative z-1">
                 <Hero />
