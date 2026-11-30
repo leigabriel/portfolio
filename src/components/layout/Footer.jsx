@@ -381,23 +381,6 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
 
     .wordmark-char {
         display: inline-block;
-        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                    color 0.3s ease;
-    }
-
-    .wordmark:hover .wordmark-char {
-         color: rgba(0,0,0,0.15);
-    }
-
-    .wordmark .wordmark-char:hover {
-        transform: translateY(-8px) scale(1.04);
-         color: black !important;
-    }
-
-    @media (max-width: 640px) {
-        .wordmark .wordmark-char:hover {
-            transform: translateY(-4px) scale(1.02);
-        }
     }
 
 `}</style>

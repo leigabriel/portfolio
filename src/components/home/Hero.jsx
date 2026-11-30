@@ -23,7 +23,7 @@ const SPIN_DECAY = 0.94
 // notch accelerates the ring smoothly instead of kicking it.
 const SPIN_EASE = 0.2
 const MAX_DPR = 1.5
-const BACK_FILL = '#363636'
+const BACK_FILL = '#ebebeb'
 
 const SLICES_MAX = 120
 const SLICES_MIN = 48
