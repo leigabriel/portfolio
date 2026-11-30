@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
 import Header from '../components/layout/Header'
 import { playSfx } from '../lib/sfx'
 import { assetUrl } from '../lib/assets'
@@ -109,6 +110,31 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
         }
         setSettledTab(null)
         setActiveTab(activeTab === index ? null : index)
+        bounceFolders(index)
+    }
+
+    // Spring: the clicked folder squashes down then rebounds, and the folders
+    // below it overshoot and settle as the panel opens or closes.
+    const bounceFolders = (index) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const folders = pageRef.current?.querySelectorAll('.folder-tab')
+        if (!folders) return
+        folders.forEach((folder, i) => {
+            if (i < index) return
+            gsap.killTweensOf(folder)
+            gsap.fromTo(
+                folder,
+                i === index ? { y: 10, scaleY: 0.992, transformOrigin: '50% 0%' } : { y: -14 },
+                {
+                    y: 0,
+                    scaleY: 1,
+                    duration: 1.3,
+                    delay: i === index ? 0 : 0.05 * (i - index),
+                    ease: 'elastic.out(1, 0.35)',
+                    clearProps: 'transform',
+                }
+            )
+        })
     }
 
     return (
@@ -133,6 +159,29 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
                    row (--head tall), and the next folder starts right under it, so
                    closed folders form a staircase. The outline is a polygon with
                    small chamfers standing in for rounded corners. */
+                /* Smooth open and close: the row height eases with a long decel curve,
+                   while the content fades and rises in a beat later. */
+                .folder-panel {
+                    display: grid;
+                    grid-template-rows: 0fr;
+                    transition: grid-template-rows 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+                }
+                .folder-panel[data-open='true'] { grid-template-rows: 1fr; }
+                .folder-panel > div {
+                    overflow: hidden;
+                    opacity: 0;
+                    transform: translateY(28px);
+                    transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+                }
+                .folder-panel[data-open='true'] > div {
+                    opacity: 1;
+                    transform: none;
+                    transition: opacity 0.7s ease 0.2s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+                }
+                .folder-tab .tab-btn { transition: transform 0.5s cubic-bezier(0.34, 1.7, 0.64, 1); }
+                .folder-tab .tab-btn:hover { transform: translateY(-4px); }
+                .folder-tab .tab-btn:active { transform: translateY(1px) scale(0.995); }
+
                 .folder-tab {
                     --tab-slant: 2.25rem;
                     --head: 6.5rem;
@@ -263,7 +312,7 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
                         </Suspense>
                     )}
 
-                    <div id="works-folder-0" className="grid transition-all duration-500" style={{ gridTemplateRows: activeTab === 0 ? '1fr' : '0fr' }}>
+                    <div id="works-folder-0" className="folder-panel" data-open={activeTab === 0}>
                         <div className="overflow-hidden" inert={activeTab !== 0}>
                             <div className="projects-content pt-6 sm:pt-8 pb-8 sm:pb-10">
 
@@ -323,7 +372,7 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
                         </Suspense>
                     )}
 
-                    <div id="works-folder-1" className="grid transition-all duration-500" style={{ gridTemplateRows: activeTab === 1 ? '1fr' : '0fr' }}>
+                    <div id="works-folder-1" className="folder-panel" data-open={activeTab === 1}>
                         <div className="overflow-hidden" inert={activeTab !== 1}>
                             <div className="projects-content pt-6 sm:pt-8 pb-8 sm:pb-10">
                                 <div className="hidden md:flex items-center justify-between pb-4 border-b-2 border-dotted border-white/20 text-xs md:text-[13px] lg:text-sm tracking-widest uppercase text-white/65">
@@ -387,7 +436,7 @@ export default function Works({ setIsMenuOpen, navigate, activeTab, setActiveTab
                         </Suspense>
                     )}
 
-                    <div id="works-folder-2" className="grid transition-all duration-500" style={{ gridTemplateRows: activeTab === 2 ? '1fr' : '0fr' }}>
+                    <div id="works-folder-2" className="folder-panel" data-open={activeTab === 2}>
                         <div className="overflow-hidden" inert={activeTab !== 2}>
                             <div className="projects-content pt-6 sm:pt-8 pb-8 sm:pb-10">
                                 <div className="hidden md:flex items-center justify-between pb-4 border-b-2 border-dotted border-black/20 text-xs md:text-[13px] lg:text-sm tracking-widest uppercase text-black/70">

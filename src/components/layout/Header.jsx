@@ -77,9 +77,13 @@ export default function Header({ setIsMenuOpen, navigate, variant = 'light', cla
                 </nav>
 
                 <div className="md:hidden flex items-center justify-between w-full">
-                    <span className="text-xs sm:text-sm tracking-widest uppercase">
+                    <button
+                        type="button"
+                        onClick={() => navigate('home')}
+                        className="-ml-3 min-h-11 px-3 text-xs sm:text-sm tracking-widest uppercase cursor-pointer transition-opacity duration-300 ease-out hover:opacity-60"
+                    >
                         LEI GABRIEL
-                    </span>
+                    </button>
                     <button
                         type="button"
                         onClick={handleOpen}

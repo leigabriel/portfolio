@@ -1,7 +1,8 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import * as THREE from 'three'
 import { createGltfLoader } from '../../lib/gltf'
 import { assetUrl } from '../../lib/assets'
+import ContactCard from './ContactCard'
 
 const navLinks = [
     { index: '01', label: 'Web Projects', tab: 0 },
@@ -49,6 +50,8 @@ const socialLinks = [
 export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
     const canvasRef = useRef(null)
     const sectionRef = useRef(null)
+    const [contactOpen, setContactOpen] = useState(false)
+    const [contactOrigin, setContactOrigin] = useState(null)
 
     const openWorksTab = (tab) => {
         navigate?.('projects', { tab })
@@ -429,6 +432,15 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
                             <a
                                 key={label}
                                 href={href}
+                                onClick={
+                                    label === 'email'
+                                        ? (event) => {
+                                              event.preventDefault()
+                                              setContactOrigin({ x: event.clientX, y: event.clientY })
+                                              setContactOpen(true)
+                                          }
+                                        : undefined
+                                }
                                 target={label !== 'email' ? '_blank' : undefined}
                                 rel="noopener noreferrer"
                                 className="social-link font-mono-custom text-black/90"
@@ -464,6 +476,7 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
                     </div>
                 </div>
             </div>
+            <ContactCard open={contactOpen} origin={contactOrigin} onClose={() => setContactOpen(false)} />
         </section>
     )
 }

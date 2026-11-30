@@ -299,7 +299,6 @@ export default function Hero() {
                     min-height: 500px;
                     overflow: hidden;
                     background:
-                        radial-gradient(ellipse 32% 5% at 50% 90%, rgba(0, 0, 0, 0.35), transparent),
                         radial-gradient(circle at 50% 35%, #2c2c2c, #212121);
                 }
 
