@@ -11,6 +11,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
  *   data-title        heading: characters rise out of a mask on load
  *   data-reveal       fades and lifts into place as it enters the viewport
  *   data-clip         wipes open (clip-path) while its content settles from a zoom
+ *   data-scrub        words light up one after another as it scrolls through the viewport
+ *   data-lines        lines rise out of a mask when it enters the viewport
  *   data-lag="24"     drifts by that many px against the scroll (staggered columns)
  * Only transform, opacity and clip-path are animated, so nothing triggers layout.
  */
@@ -36,7 +38,9 @@ export default function useScrollFx(ref, deps = []) {
                 })
             })
 
-            ScrollTrigger.batch(root.querySelectorAll('[data-reveal]'), {
+            const reveals = root.querySelectorAll('[data-reveal]')
+            if (reveals.length) gsap.set(reveals, { opacity: 0, y: 36 })
+            ScrollTrigger.batch(reveals, {
                 start: 'top 92%',
                 once: true,
                 onEnter: (batch) =>
@@ -46,7 +50,6 @@ export default function useScrollFx(ref, deps = []) {
                         { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true }
                     ),
             })
-            gsap.set(root.querySelectorAll('[data-reveal]'), { opacity: 0, y: 36 })
 
             root.querySelectorAll('[data-clip]').forEach((el) => {
                 const inner = el.firstElementChild
@@ -77,6 +80,33 @@ export default function useScrollFx(ref, deps = []) {
                 }
             })
 
+            root.querySelectorAll('[data-scrub]').forEach((el) => {
+                const split = SplitText.create(el, { type: 'words', autoSplit: false })
+                splits.push(split)
+                gsap.fromTo(
+                    split.words,
+                    { opacity: 0.15 },
+                    {
+                        opacity: 1,
+                        ease: 'none',
+                        stagger: 0.12,
+                        scrollTrigger: { trigger: el, start: 'top 90%', end: 'top 50%', scrub: 0.5 },
+                    }
+                )
+            })
+
+            root.querySelectorAll('[data-lines]').forEach((el) => {
+                const split = SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: false })
+                splits.push(split)
+                gsap.from(split.lines, {
+                    yPercent: 110,
+                    duration: 1,
+                    ease: 'power4.out',
+                    stagger: 0.1,
+                    scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+                })
+            })
+
             root.querySelectorAll('[data-lag]').forEach((el) => {
                 const lag = Number(el.dataset.lag) || 0
                 gsap.fromTo(
@@ -93,7 +123,13 @@ export default function useScrollFx(ref, deps = []) {
 
         return () => {
             ctx.revert()
-            splits.forEach((split) => split.revert())
+            splits.forEach((split) => {
+                try {
+                    split.revert()
+                } catch {
+                    /* nodes already removed with the page */
+                }
+            })
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, deps)

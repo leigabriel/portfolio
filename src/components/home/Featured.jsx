@@ -6,6 +6,9 @@ import { featuredGallery } from '../../data'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const TASK_COPY =
+    'A selection of poster work exploring typographic hierarchy, image treatment, and editorial composition across manga, music, and personal projects.'
+
 export default function Featured({ navigate }) {
     const sectionRef = useRef(null)
 
@@ -86,6 +89,19 @@ export default function Featured({ navigate }) {
 
             const task = section.querySelector('[data-featured-task]')
             if (task) {
+                // Words of the description (rendered as spans below) light up one by one.
+                task.querySelectorAll('[data-words]').forEach((para) => {
+                    gsap.fromTo(
+                        para.querySelectorAll('[data-word]'),
+                        { opacity: 0.15 },
+                        {
+                            opacity: 1,
+                            ease: 'none',
+                            stagger: 0.12,
+                            scrollTrigger: { trigger: para, start: 'top 92%', end: 'top 55%', scrub: 0.5 },
+                        }
+                    )
+                })
                 gsap.fromTo(
                     task,
                     { y: 30, opacity: 0 },
@@ -143,8 +159,9 @@ export default function Featured({ navigate }) {
                     {featuredGallery.map((item, index) => (
                         <li
                             key={item.title}
-                            className="m-0 overflow-hidden bg-[#efefef] p-0"
+                            className="m-0 overflow-hidden bg-[#2e2e2e] p-0"
                             data-featured-tile
+                            data-liquid
                         >
                             <img
                                 src={item.src}
@@ -167,10 +184,12 @@ export default function Featured({ navigate }) {
                     </p>
 
                     <div className="mt-5 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
-                        <p className="m-0 max-w-[52ch] font-mono-custom text-[clamp(13px,1vw,19px)] leading-[1.7] text-black/75">
-                            A selection of poster work exploring typographic hierarchy, image
-                            treatment, and editorial composition across manga, music, and personal
-                            projects.
+                        <p data-words className="m-0 max-w-[52ch] font-mono-custom text-[clamp(13px,1vw,19px)] leading-[1.7] text-black/75">
+                            {TASK_COPY.split(' ').map((word, i) => (
+                                <span key={i} data-word>
+                                    {word}{' '}
+                                </span>
+                            ))}
                         </p>
 
                         <div className="flex items-end justify-between gap-6 md:justify-end">

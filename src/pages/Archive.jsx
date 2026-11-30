@@ -138,6 +138,7 @@ export default function Archive({ setIsMenuOpen, navigate }) {
                                     onClick={() => setSelected(item)}
                                     aria-label={`Open ${item.title}`}
                                     title={item.title}
+                                    data-liquid
                                     className="archive-cell group block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                                     style={{ animationDelay: `${index * 30}ms` }}
                                 >
@@ -167,7 +168,7 @@ export default function Archive({ setIsMenuOpen, navigate }) {
             </div>
 
             {selected && (
-                <div className="fixed inset-0 z-80 flex items-center justify-center bg-black/90 p-5" onClick={() => setSelected(null)} role="dialog" aria-modal="true" aria-label={`${selected.title} preview`}>
+                <div className="keep-scheme fixed inset-0 z-80 flex items-center justify-center bg-black/90 p-5" onClick={() => setSelected(null)} role="dialog" aria-modal="true" aria-label={`${selected.title} preview`}>
                     <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-4 p-4 sm:p-6 pointer-events-none">
                         <span className="truncate text-[11px] sm:text-[11px] tracking-[0.18em] uppercase text-white/60">{selected.title}</span>
                         <button type="button" className="pointer-events-auto shrink-0 rounded-full border border-white/40 bg-black/25 px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-white transition-all hover:bg-white hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" onClick={() => setSelected(null)} autoFocus>

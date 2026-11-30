@@ -33,6 +33,8 @@ const PAGE_LOADERS = {
     'motion-detail': loadMotionDetail,
 }
 const PRELOAD_TIMEOUT_MS = 6000
+// The curtain only plays when entering these pages.
+const TRANSITION_PAGES = ['about', 'projects', 'archive']
 const Menu = lazy(() => import('./components/layout/Menu'))
 
 const SITE_TITLE = 'Lei Gabriel | Web Developer & Graphic Designer'
@@ -143,7 +145,7 @@ export default function App() {
             state.pending = next
             return
         }
-        if (samePage || next.contact || reduceMotion || !curtain) {
+        if (samePage || next.contact || reduceMotion || !curtain || !TRANSITION_PAGES.includes(next.page)) {
             settleRoute(next)
             return
         }
@@ -153,8 +155,18 @@ export default function App() {
             new Promise((resolve) => setTimeout(resolve, PRELOAD_TIMEOUT_MS)),
         ])
         const label = labelRef.current
-        const title = next.project?.title || PAGE_LABELS[next.page] || ''
-        label.textContent = title
+        const title = PAGE_LABELS[next.page] || ''
+        // One span per character so the title can be written out letter by letter.
+        label.replaceChildren(
+            ...Array.from(title).map((char) => {
+                const span = document.createElement('span')
+                span.textContent = char
+                span.style.display = 'inline-block'
+                span.style.whiteSpace = 'pre'
+                return span
+            })
+        )
+        const chars = Array.from(label.children)
         const lenis = lenisRef.current?.lenis
         lenis?.stop()
 
@@ -173,9 +185,11 @@ export default function App() {
         state.timeline = timeline
         timeline
             .set(curtain, { visibility: 'visible', pointerEvents: 'auto', yPercent: 100 })
-            .set(label, { yPercent: 110, opacity: 1 })
+            .set(chars, { opacity: 0, clipPath: 'inset(0 100% 0 0)' })
+            .set(label, { opacity: 1 })
             .to(curtain, { yPercent: 0, duration: 0.65, ease: 'power4.inOut' })
-            .to(label, { yPercent: 0, duration: 0.5, ease: 'power3.out' }, '-=0.25')
+            // Writing effect: each letter is wiped in left to right, one after another.
+            .to(chars, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.22, ease: 'none', stagger: 0.085, clearProps: 'clipPath' }, '-=0.15')
             .call(() => {
                 timeline.pause()
                 preload.then(() => timeline.play())
@@ -185,8 +199,8 @@ export default function App() {
                 state.pending = null
                 settleRoute(target, true)
             })
-            .to({}, { duration: 0.28 })
-            .to(label, { yPercent: -110, duration: 0.35, ease: 'power2.in' })
+            .to({}, { duration: 0.3 })
+            .to(label, { opacity: 0, duration: 0.3, ease: 'power1.in' })
             .to(curtain, { yPercent: -100, duration: 0.7, ease: 'power4.inOut' }, '-=0.1')
     }, [settleRoute])
 
@@ -273,13 +287,14 @@ export default function App() {
             <div
                 ref={curtainRef}
                 aria-hidden="true"
-                className="fixed inset-0 z-[300] flex items-center justify-center overflow-hidden bg-[#212121]"
+                className="fixed inset-0 z-[300] flex items-center justify-center overflow-hidden bg-[#ededed]"
                 style={{ visibility: 'hidden', pointerEvents: 'none' }}
             >
                 <div className="overflow-hidden px-6">
                     <p
                         ref={labelRef}
-                        className="m-0 font-title text-[clamp(3rem,12vw,10rem)] leading-[1.05] text-white"
+                        className="m-0 text-[clamp(4rem,14vw,12rem)] leading-[1.15] text-[#212121]"
+                        style={{ fontFamily: "'Tritopani', serif" }}
                     />
                 </div>
             </div>

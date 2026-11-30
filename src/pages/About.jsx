@@ -91,7 +91,7 @@ function Sheet({ id, label, className, index, state, onOpen, tabs, title, childr
     const zIndex = open ? 10 : state === 'before' ? index + 1 : 20 + index
     return (
         <article
-            className={`sheet ${className} is-${state}`}
+            className={`sheet keep-scheme ${className} is-${state}`}
             style={{ zIndex, '--i': index }}
             aria-labelledby={`sheet-${id}-label`}
         >
@@ -166,7 +166,7 @@ export default function About({ setIsMenuOpen, navigate }) {
     }
 
     return (
-        <main className="bg-white min-h-screen text-[#212121] flex flex-col overflow-x-hidden">
+        <main className="bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
             <style>{`
                 .sr-only {
                     position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -208,7 +208,7 @@ export default function About({ setIsMenuOpen, navigate }) {
                 .sheet--experiences { width: calc(100cqw - 32px); --paper: #f5f5f5; }
                 .sheet--skillsets  { width: calc(32px + 2 * var(--col)); --paper: #ffe430; animation-delay: 0.08s; }
                 .sheet--profile    { width: calc(32px + 3 * var(--col)); --paper: #fff; animation-delay: 0.24s; }
-                .sheet--github     { width: calc(32px + 3 * var(--col)); --paper: #212121; --line: rgba(255, 255, 255, 0.5); --ink: #fff; color: #fff; animation-delay: 0.16s; }
+                .sheet--github     { width: calc(32px + 3 * var(--col)); --paper: #303030; --line: rgba(255, 255, 255, 0.5); --ink: #fff; color: #fff; animation-delay: 0.16s; }
 
                 /* Sheets after the open one slide to the right edge and leave a tab. */
                 /* Their content stays laid out (just invisible), so the tab keeps the
