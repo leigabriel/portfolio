@@ -48,7 +48,6 @@ const ruled = {
 export default function ContactCard({ open, origin, onClose }) {
     const rootRef = useRef(null)
     const panelRef = useRef(null)
-    const glowRef = useRef(null)
     const [mounted, setMounted] = useState(open)
     const [purpose, setPurpose] = useState('hello')
     const [values, setValues] = useState({ name: '', email: '', message: '', company: '', via: '', budget: BUDGETS[0], deadline: '', botcheck: '' })
@@ -109,12 +108,11 @@ export default function ContactCard({ open, origin, onClose }) {
             )
             gsap.fromTo('[data-paper]', { y: 90, rotation: -2.5, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1.2, ease: 'power4.out', delay: 0.45 })
             gsap.fromTo('[data-ticket]', { y: -70, rotation: 7, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 1.5, ease: 'elastic.out(1, 0.55)', delay: 0.95 })
-            gsap.fromTo('[data-blob]', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.8, ease: 'power2.out', stagger: 0.2, delay: 0.3 })
         }, root)
         return () => ctx.revert()
     }, [mounted, open, origin])
 
-    // Lock page scroll, close on Escape, and let a soft glow follow the pointer.
+    // Lock page scroll, and close on Escape.
     useEffect(() => {
         if (!mounted) return undefined
         const previous = document.documentElement.style.overflow
@@ -124,21 +122,9 @@ export default function ContactCard({ open, origin, onClose }) {
         }
         document.addEventListener('keydown', onKey)
 
-        const glow = glowRef.current
-        let onMove
-        if (glow && !window.matchMedia('(hover: none)').matches) {
-            const moveX = gsap.quickTo(glow, 'x', { duration: 0.9, ease: 'power3.out' })
-            const moveY = gsap.quickTo(glow, 'y', { duration: 0.9, ease: 'power3.out' })
-            onMove = (event) => {
-                moveX(event.clientX)
-                moveY(event.clientY)
-            }
-            window.addEventListener('pointermove', onMove)
-        }
         return () => {
             document.documentElement.style.overflow = previous
             document.removeEventListener('keydown', onKey)
-            if (onMove) window.removeEventListener('pointermove', onMove)
         }
     }, [mounted, close])
 
@@ -228,19 +214,10 @@ export default function ContactCard({ open, origin, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-label="Contact"
-            className="keep-scheme fixed inset-0 z-[400] overflow-y-auto bg-[#212121] text-[#f4f4f4]"
+            className="keep-scheme fixed inset-0 z-[400] overflow-y-auto bg-[#212121]/[0.94] text-[#f4f4f4] backdrop-blur-3xl backdrop-grayscale"
             style={{ clipPath: 'circle(0% at 50% 50%)' }}
         >
-            {/* Dark desk: slow drifting glows and a soft light that trails the pointer. */}
-            <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
-                <div data-blob className="contact-blob absolute -left-[10vw] top-[8vh] h-[46vw] w-[46vw] rounded-full bg-[#ffff00]/[0.06] blur-[90px]" />
-                <div data-blob className="contact-blob contact-blob--b absolute -right-[12vw] bottom-[-6vh] h-[52vw] w-[52vw] rounded-full bg-[#0034ff]/[0.14] blur-[110px]" />
-                <div ref={glowRef} className="absolute left-0 top-0 -ml-[14rem] -mt-[14rem] h-[28rem] w-[28rem] rounded-full bg-[#ffff00]/[0.05] blur-[70px]" />
-            </div>
             <style>{`
-                @keyframes contactFloat { 0%,100% { transform: translate3d(0,0,0) } 50% { transform: translate3d(4vw,3vh,0) } }
-                .contact-blob { animation: contactFloat 16s ease-in-out infinite; }
-                .contact-blob--b { animation-duration: 21s; animation-direction: reverse; }
                 .letter-check { transition: transform .45s cubic-bezier(.34,1.56,.64,1), color .25s ease; }
                 .letter-check:hover { transform: translateY(-2px); }
                 .letter-send { transition: transform .5s cubic-bezier(.34,1.56,.64,1), background-color .3s ease; }
@@ -250,7 +227,6 @@ export default function ContactCard({ open, origin, onClose }) {
                     content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
                     background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px); background-size: 3px 3px;
                 }
-                @media (prefers-reduced-motion: reduce) { .contact-blob { animation: none; } }
             `}</style>
 
             <div ref={panelRef} className="relative mx-auto flex min-h-full w-full max-w-[1100px] flex-col px-4 py-5 sm:px-8 sm:py-8">
