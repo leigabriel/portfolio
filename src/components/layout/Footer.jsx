@@ -1,8 +1,7 @@
-import { useRef, useEffect, useState } from 'react'
+import { useRef, useEffect } from 'react'
 import * as THREE from 'three'
 import { createGltfLoader } from '../../lib/gltf'
 import { assetUrl } from '../../lib/assets'
-import ContactCard from './ContactCard'
 
 const navLinks = [
     { index: '01', label: 'Web Projects', tab: 0 },
@@ -50,8 +49,6 @@ const socialLinks = [
 export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
     const canvasRef = useRef(null)
     const sectionRef = useRef(null)
-    const [contactOpen, setContactOpen] = useState(false)
-    const [contactOrigin, setContactOrigin] = useState(null)
 
     const openWorksTab = (tab) => {
         navigate?.('projects', { tab })
@@ -318,9 +315,9 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
         background: none;
         border-top: none;
         border-right: none;
-        border-bottom: 1px dotted rgba(0, 0, 0, 0.25);
+        border-bottom: none;
         border-left: none;
-        transition: background-color 0.35s ease, color 0.35s ease, padding-left 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        transition: padding-left 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
     .footer-nav-link:last-child {
@@ -329,21 +326,7 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
 
     .footer-nav-link:hover,
     .footer-nav-link:focus-visible {
-        background-color: black;
-        color: white;
         padding-left: clamp(0.5rem, 1.5vw, 1.25rem);
-    }
-
-    .footer-nav-link:hover .footer-nav-index,
-    .footer-nav-link:focus-visible .footer-nav-index,
-    .footer-nav-link:hover .footer-nav-hint,
-    .footer-nav-link:focus-visible .footer-nav-hint {
-        color: rgba(255, 255, 255, 0.7);
-    }
-
-    .footer-nav-index,
-    .footer-nav-hint {
-        transition: color 0.35s ease;
     }
 
     .social-link {
@@ -415,9 +398,6 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
                                 <span className="footer-nav-label font-title text-[clamp(1.35rem,5.2vw,3.5rem)] leading-[1.1]">
                                     {label}
                                 </span>
-                                <span className="footer-nav-hint ml-auto font-mono-custom text-[11px] sm:text-xs tracking-[0.25em] uppercase text-black/60 pt-[0.7em] shrink-0">
-                                    View
-                                </span>
                             </button>
                         ))}
                     </nav>
@@ -432,18 +412,9 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
                             <a
                                 key={label}
                                 href={href}
-                                onClick={
-                                    label === 'email'
-                                        ? (event) => {
-                                              event.preventDefault()
-                                              setContactOrigin({ x: event.clientX, y: event.clientY })
-                                              setContactOpen(true)
-                                          }
-                                        : undefined
-                                }
                                 target={label !== 'email' ? '_blank' : undefined}
                                 rel="noopener noreferrer"
-                                className="social-link font-mono-custom text-black/90"
+                                className="social-link font-mono-custom uppercase text-black/90"
                                 style={{
                                     fontSize: 'clamp(0.8rem, 2vw, 2.4rem)',
                                     letterSpacing: '0.05em',
@@ -476,7 +447,6 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
                     </div>
                 </div>
             </div>
-            <ContactCard open={contactOpen} origin={contactOrigin} onClose={() => setContactOpen(false)} />
         </section>
     )
 }
