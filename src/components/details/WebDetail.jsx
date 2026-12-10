@@ -20,7 +20,7 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
     if (!project) return null
 
     return (
-        <main ref={pageRef} className="bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
+        <main ref={pageRef} className="page-cursor bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
 
             <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="dark" />
 
@@ -87,7 +87,7 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
                         )}
                     </div>
 
-                    <div data-clip data-liquid className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden cursor-zoom-in" role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${project.title}`}>
+                    <div data-clip data-liquid className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden " role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${project.title}`}>
                         <img
                             src={project.img}
                             alt={`${project.title} website preview`}

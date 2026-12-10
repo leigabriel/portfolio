@@ -102,7 +102,7 @@ export default function Archive({ setIsMenuOpen, navigate }) {
     useScrollFx(pageRef)
 
     return (
-        <main ref={pageRef} className="relative min-h-screen bg-white text-black overflow-x-hidden">
+        <main ref={pageRef} className="page-cursor relative min-h-screen bg-white text-black overflow-x-hidden">
             <style>{`
                 @keyframes archiveCellIn {
                     from { opacity: 0; transform: translateY(10px); }
