@@ -55,7 +55,7 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
                             <h3 className="text-[14px] tracking-[0.2em] uppercase text-black/60 mb-3">Overview</h3>
                             <div className="flex flex-col gap-3">
                                 {project.description.split('\n\n').map((paragraph, i) => (
-                                    <p key={i} data-scrub className="text-[12px] leading-relaxed text-black/70">{paragraph}</p>
+                                    <p key={i} data-scrub className="text-lg lg:text-xl leading-relaxed text-black/70">{paragraph}</p>
                                 ))}
                             </div>
                         </div>
