@@ -416,7 +416,7 @@ export default function Footer({ navigate, modelOpacity = 1, watchRef }) {
                                 rel="noopener noreferrer"
                                 className="social-link font-mono-custom uppercase text-black/90"
                                 style={{
-                                    fontSize: 'clamp(0.8rem, 2vw, 2.4rem)',
+                                    fontSize: 'clamp(0.75rem, 1vw, 1rem)',
                                     letterSpacing: '0.05em',
                                 }}
                             >

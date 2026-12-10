@@ -135,18 +135,9 @@ export default function Featured({ navigate }) {
                 <div className="px-(--featured-pad)">
                     <div className="flex items-baseline justify-between gap-6" data-featured-meta>
                         <p className="m-0 font-mono-custom text-[clamp(11px,0.85vw,16px)] uppercase tracking-[0.22em]">
-                            01. Posters
+                            Featured Works
                         </p>
                         <p className="m-0 font-mono-custom text-[clamp(12px,0.9vw,17px)] font-medium tracking-[0.01em]">
-                            Selected Posters
-                        </p>
-                    </div>
-
-                    <div className="mt-8 sm:mt-10" data-featured-meta>
-                        <p className="m-0 font-mono-custom text-[clamp(11px,0.85vw,16px)] text-black/45">
-                            Discipline
-                        </p>
-                        <p className="m-0 mt-1 font-mono-custom text-[clamp(11px,0.85vw,16px)]">
                             Graphic Design
                         </p>
                     </div>
@@ -180,7 +171,7 @@ export default function Featured({ navigate }) {
                     data-featured-task
                 >
                     <p className="m-0 font-mono-custom text-[clamp(11px,0.85vw,16px)] uppercase tracking-[0.22em] text-black/40">
-                        .Task
+                        About the Work
                     </p>
 
                     <div className="mt-5 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
@@ -196,7 +187,7 @@ export default function Featured({ navigate }) {
                             <dl className="m-0 grid grid-cols-3 gap-x-5 sm:gap-x-10 2xl:gap-x-14">
                                 <div>
                                     <dt className="font-mono-custom text-[clamp(11px,0.85vw,16px)] text-black/45">
-                                        Project
+                                        Series
                                     </dt>
                                     <dd className="m-0 mt-1.5 font-mono-custom text-[clamp(11px,0.85vw,16px)] leading-[1.4] tracking-[0.02em]">
                                         Poster Series
@@ -204,7 +195,7 @@ export default function Featured({ navigate }) {
                                 </div>
                                 <div>
                                     <dt className="font-mono-custom text-[clamp(11px,0.85vw,16px)] text-black/45">
-                                        Focus
+                                        Style
                                     </dt>
                                     <dd className="m-0 mt-1.5 font-mono-custom text-[clamp(11px,0.85vw,16px)] leading-[1.4] tracking-[0.02em]">
                                         Typography
