@@ -1,10 +1,21 @@
-import { useRef } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import Header from '../layout/Header'
 import useScrollFx from '../../hooks/useScrollFx'
+import Lightbox from '../Lightbox'
 
 export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
     const pageRef = useRef(null)
+    const [selected, setSelected] = useState(null)
+    const closeLightbox = useCallback(() => setSelected(null), [])
     useScrollFx(pageRef, [poster?.id])
+
+    const openLightbox = (event) => {
+        const media = event.currentTarget.querySelector('img')
+        if (!media) return
+        const rect = media.getBoundingClientRect()
+        const point = event.clientX || event.clientY ? { x: event.clientX, y: event.clientY } : { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+        setSelected({ item: { title: poster.title, image: poster.img }, from: rect, point })
+    }
 
     if (!poster) return null
 
@@ -43,17 +54,18 @@ export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
                         </div>
                     </div>
 
-                    <div data-clip data-liquid className="w-full lg:w-[55%] shrink-0 overflow-hidden">
+                    <div data-clip data-liquid className="w-full lg:w-[55%] shrink-0 overflow-hidden cursor-zoom-in" role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${poster.title}`}>
                         <img
                             src={poster.img}
                             decoding="async"
                             alt={poster.title}
                             draggable="false"
-                            className="w-full h-auto object-contain border border-[#212631]/50"
+                            style={selected ? { visibility: 'hidden' } : undefined}                            className="w-full h-auto object-contain border border-[#212631]/50"
                         />
                     </div>
                 </div>
             </div>
+        {selected && <Lightbox item={selected.item} from={selected.from} point={selected.point} onClosed={closeLightbox} />}
         </main>
     )
 }
