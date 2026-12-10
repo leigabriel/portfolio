@@ -259,10 +259,10 @@ main.home-cursor * {
     cursor: url('/cursors/pointer.svg') 2 0, auto !important;
 }
 
-/* Archive and detail pages: plain arrow over text and empty space (no I-beam),
-   hand over anything clickable, and the lightbox keeps its own hidden cursor. */
+/* Archive and detail pages: the arrow pointer everywhere, including links and
+   buttons. Only the lightbox keeps its own hidden cursor. */
 main.page-cursor,
-main.page-cursor :not(a, button, [role="button"], input, select, textarea, a *, button *, [role="button"] *, .lightbox, .lightbox *) {
+main.page-cursor :not(.lightbox, .lightbox *) {
     cursor: url('/cursors/pointer.svg') 2 0, auto !important;
 }
 
