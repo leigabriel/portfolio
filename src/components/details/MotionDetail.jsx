@@ -28,7 +28,7 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                 <button
                     type="button"
                     onClick={() => navigate('projects')}
-                    className="text-xs sm:text-sm tracking-widest uppercase text-white/65 hover:text-white transition-colors cursor-pointer bg-transparent border-none -ml-2 px-2 py-3 mb-3 sm:mb-5"
+                    className="text-[14px] tracking-widest uppercase text-white/65 hover:text-white transition-colors cursor-pointer bg-transparent border-none -ml-2 px-2 py-3 mb-3 sm:mb-5"
                 >
                     ← View All Works
                 </button>
@@ -40,13 +40,13 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
             <div className="flex-1 px-5 sm:px-8 md:px-12 pb-12 sm:pb-16">
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
                     <div data-reveal className="flex-1 min-w-0 flex flex-col gap-4">
-                        <span className="text-[11px] tracking-[0.2em] uppercase text-white/65">{project.year}</span>
+                        <span className="text-[14px] tracking-[0.2em] uppercase text-white/65">{project.year}</span>
                         <div className="w-16 h-px bg-white/10"></div>
                         <div>
-                            <h3 className="text-[11px] tracking-[0.2em] uppercase text-white/65 mb-3">About</h3>
+                            <h3 className="text-[14px] tracking-[0.2em] uppercase text-white/65 mb-3">About</h3>
                             <div className="flex flex-col gap-3">
                                 {project.description.split('\n\n').map((paragraph, i) => (
-                                    <p key={i} data-scrub className="text-sm leading-relaxed text-white/70">{paragraph}</p>
+                                    <p key={i} data-scrub className="text-[12px] leading-relaxed text-white/70">{paragraph}</p>
                                 ))}
                             </div>
                         </div>

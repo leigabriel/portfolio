@@ -28,7 +28,7 @@ export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
                 <button
                     type="button"
                     onClick={() => navigate('projects')}
-                    className="text-xs sm:text-sm tracking-widest uppercase text-black/60 hover:text-black transition-colors cursor-pointer bg-transparent border-none -ml-2 px-2 py-3 mb-3 sm:mb-5"
+                    className="text-[14px] tracking-widest uppercase text-black/60 hover:text-black transition-colors cursor-pointer bg-transparent border-none -ml-2 px-2 py-3 mb-3 sm:mb-5"
                 >
                     ← View All Works
                 </button>
@@ -41,14 +41,14 @@ export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
                     <div data-reveal className="flex-1 min-w-0 flex flex-col gap-4">
                         <div className="flex items-center gap-3">
-                            <span className="text-sm tracking-widest uppercase text-black/60">{poster.year}</span>
+                            <span className="text-[14px] tracking-widest uppercase text-black/60">{poster.year}</span>
                         </div>
                         <div className="w-16 h-px bg-black/10"></div>
                         <div>
-                            <h3 className="text-[11px] tracking-[0.2em] uppercase text-black/60 mb-3">About</h3>
+                            <h3 className="text-[14px] tracking-[0.2em] uppercase text-black/60 mb-3">About</h3>
                             <div className="flex flex-col gap-3">
                                 {poster.description.split('\n\n').map((paragraph, i) => (
-                                    <p key={i} data-scrub className="text-sm leading-relaxed text-black/70">{paragraph}</p>
+                                    <p key={i} data-scrub className="text-[12px] leading-relaxed text-black/70">{paragraph}</p>
                                 ))}
                             </div>
                         </div>
