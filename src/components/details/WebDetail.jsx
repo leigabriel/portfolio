@@ -55,7 +55,7 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
                             <h3 className="text-[14px] tracking-[0.2em] uppercase text-black/60 mb-3">Overview</h3>
                             <div className="flex flex-col gap-3">
                                 {project.description.split('\n\n').map((paragraph, i) => (
-                                    <p key={i} data-scrub className="text-lg lg:text-xl leading-relaxed text-black/70">{paragraph}</p>
+                                    <p key={i} className="text-lg lg:text-xl leading-relaxed text-black/70">{paragraph}</p>
                                 ))}
                             </div>
                         </div>
@@ -64,7 +64,7 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
                             <h3 className="text-[14px] tracking-[0.2em] uppercase text-black/60 mb-3">Key Features</h3>
                             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 {project.features.map((f, i) => (
-                                    <li key={i} className="flex items-center gap-2 text-[12px] text-black/60">
+                                    <li key={i} className="flex items-center gap-2 text-lg text-black/60">
                                         <span className="w-1 h-1 rounded-full bg-black shrink-0"></span>
                                         {f}
                                     </li>
