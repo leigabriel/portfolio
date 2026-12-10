@@ -1,10 +1,21 @@
-import { useRef } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import Header from '../layout/Header'
 import useScrollFx from '../../hooks/useScrollFx'
+import Lightbox from '../Lightbox'
 
 export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
     const pageRef = useRef(null)
+    const [selected, setSelected] = useState(null)
+    const closeLightbox = useCallback(() => setSelected(null), [])
     useScrollFx(pageRef, [project?.id])
+
+    const openLightbox = (event) => {
+        const media = event.currentTarget.querySelector('video')
+        if (!media) return
+        const rect = media.getBoundingClientRect()
+        const point = event.clientX || event.clientY ? { x: event.clientX, y: event.clientY } : { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+        setSelected({ item: { title: project.title, video: project.video, poster: project.poster }, from: rect, point })
+    }
 
     if (!project) return null
 
@@ -41,7 +52,7 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                         </div>
                     </div>
 
-                    <div data-clip className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden">
+                    <div data-clip className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden cursor-zoom-in" role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${project.title}`}>
                         <video
                             src={project.video}
                             poster={project.poster}
@@ -50,11 +61,12 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                             muted
                             loop
                             playsInline
-                            className="w-full h-auto object-contain"
+                            style={selected ? { visibility: 'hidden' } : undefined}                            className="w-full h-auto object-contain"
                         />
                     </div>
                 </div>
             </div>
+        {selected && <Lightbox item={selected.item} from={selected.from} point={selected.point} onClosed={closeLightbox} />}
         </main>
     )
 }
