@@ -34,7 +34,7 @@ const PAGE_LOADERS = {
 }
 const PRELOAD_TIMEOUT_MS = 6000
 // The curtain only plays when entering these pages.
-const TRANSITION_PAGES = ['about', 'projects', 'archive']
+const TRANSITION_PAGES = []
 const Menu = lazy(() => import('./components/layout/Menu'))
 
 const SITE_TITLE = 'Lei Gabriel | Web Developer & Graphic Designer'

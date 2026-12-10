@@ -12,7 +12,7 @@ gsap.registerPlugin(Observer)
 const CARD_WIDTH = 1200
 const CARD_HEIGHT = 1600
 const GAP = 0.18
-const NORMAL_SPEED = 0.01
+const NORMAL_SPEED = -0.01
 const SPIN_FACTOR = 0.0004
 // Scrolling adds to the idle speed at most this much, so a fast flick tops out
 // around a third of a turn per second instead of whipping the ring around.
