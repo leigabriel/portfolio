@@ -46,7 +46,7 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                             <h3 className="text-[14px] tracking-[0.2em] uppercase text-white/65 mb-3">About</h3>
                             <div className="flex flex-col gap-3">
                                 {project.description.split('\n\n').map((paragraph, i) => (
-                                    <p key={i} data-scrub className="text-[12px] leading-relaxed text-white/70">{paragraph}</p>
+                                    <p key={i} data-scrub className="text-lg lg:text-xl leading-relaxed text-white/70">{paragraph}</p>
                                 ))}
                             </div>
                         </div>
