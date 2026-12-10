@@ -107,9 +107,21 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
             </header>
 
             <div className="flex-1 px-5 sm:px-8 md:px-12 pb-12 sm:pb-16">
-                <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
-                    <div data-reveal className="flex-1 min-w-0 flex flex-col gap-4">
+                <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_55%] lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
+                    <div data-reveal className="min-w-0 flex flex-col gap-4 lg:col-start-1 lg:row-start-1">
                         <span className="text-[14px] tracking-[0.2em] uppercase text-white/65">{project.year}</span>
+                    </div>
+
+                    <MotionVideo
+                        item={primaryVideo}
+                        title={project.title}
+                        onOpen={(event) => openLightbox(event, primaryVideo)}
+                        hidden={Boolean(selected)}
+                        priority
+                        className="w-full min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2"
+                    />
+
+                    <div data-reveal className="min-w-0 flex flex-col gap-4 lg:col-start-1 lg:row-start-2">
                         <div className="w-16 h-px bg-white/10"></div>
                         <div>
                             <h3 className="text-[14px] tracking-[0.2em] uppercase text-white/65 mb-3">About</h3>
@@ -121,14 +133,6 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                         </div>
                     </div>
 
-                    <MotionVideo
-                        item={primaryVideo}
-                        title={project.title}
-                        onOpen={(event) => openLightbox(event, primaryVideo)}
-                        hidden={Boolean(selected)}
-                        priority
-                        className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto"
-                    />
                 </div>
 
                 {moreVideos.length > 0 && (

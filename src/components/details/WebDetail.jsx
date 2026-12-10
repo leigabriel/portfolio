@@ -38,8 +38,8 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
             </header>
 
             <div className="flex-1 px-5 sm:px-8 md:px-12 pb-12 sm:pb-16">
-                <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
-                    <div data-reveal className="flex-1 min-w-0 flex flex-col gap-5">
+                <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_55%] lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8 items-start">
+                    <div data-reveal className="min-w-0 flex flex-col gap-5 lg:col-start-1 lg:row-start-1">
                         <span className="text-[14px] tracking-[0.2em] uppercase text-black/60">{project.role}</span>
 
                         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -49,6 +49,19 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
                             ))}
                         </div>
 
+                    </div>
+
+                    <div data-clip data-liquid className="w-full min-w-0 overflow-hidden lg:col-start-2 lg:row-start-1 lg:row-span-2" role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${project.title}`}>
+                        <img
+                            src={project.img}
+                            alt={`${project.title} website preview`}
+                            width="1000"
+                            height="678"
+                            decoding="async"
+                            style={selected ? { visibility: 'hidden' } : undefined}                            className="w-full h-auto object-contain border border-[#212631]/50"
+                        />
+                    </div>
+                    <div data-reveal className="min-w-0 flex flex-col gap-5 lg:col-start-1 lg:row-start-2">
                         <div className="w-16 h-px bg-black/10"></div>
 
                         <div>
@@ -87,16 +100,6 @@ export default function WebDetail({ setIsMenuOpen, navigate, project }) {
                         )}
                     </div>
 
-                    <div data-clip data-liquid className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden " role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${project.title}`}>
-                        <img
-                            src={project.img}
-                            alt={`${project.title} website preview`}
-                            width="1000"
-                            height="678"
-                            decoding="async"
-                            style={selected ? { visibility: 'hidden' } : undefined}                            className="w-full h-auto object-contain border border-[#212631]/50"
-                        />
-                    </div>
                 </div>
             </div>
         {selected && <Lightbox item={selected.item} from={selected.from} point={selected.point} onClosed={closeLightbox} />}
