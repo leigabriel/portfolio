@@ -121,7 +121,7 @@ export default function Featured({ navigate }) {
                     {featuredGallery.map((item, index) => (
                         <li
                             key={item.title}
-                            className="m-0 overflow-hidden bg-[#2e2e2e] p-0"
+                            className="m-0 overflow-hidden bg-[#212121] p-0"
                             data-featured-tile
                             data-liquid
                         >
