@@ -48,7 +48,7 @@ export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
                             <h3 className="text-[14px] tracking-[0.2em] uppercase text-black/60 mb-3">About</h3>
                             <div className="flex flex-col gap-3">
                                 {poster.description.split('\n\n').map((paragraph, i) => (
-                                    <p key={i} data-scrub className="text-lg lg:text-xl leading-relaxed text-black/70">{paragraph}</p>
+                                    <p key={i} className="text-lg lg:text-xl leading-relaxed text-black/70">{paragraph}</p>
                                 ))}
                             </div>
                         </div>
