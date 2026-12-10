@@ -36,5 +36,29 @@ export const motionProjects = [
         The design focuses on contrast, typography, composition, and selective color treatment. The predominantly black-and-white imagery creates a manga-inspired foundation, while the multicolored elements surrounding Reze introduce movement, depth, and visual emphasis. Large typography and numbered editorial details further reinforce the poster's graphic design structure.
 
         This personal design project explores the reinterpretation of manga artwork through modern poster composition, combining traditional black-and-white imagery with contemporary color manipulation and editorial-style typography while maintaining the character's visual identity.`
+    },
+    {
+        id: '03',
+        title: 'Giselle — Unlike Me',
+        year: '2026',
+        video: assetUrl('images/motion_posters/giselle-unlike-me-motion-poster.mp4'),
+        poster: assetUrl('images/motion_posters/giselle-unlike-me-poster.webp'),
+        additionalVideos: [
+            {
+                label: 'CD Loop',
+                video: assetUrl('images/motion_posters/giselle-unlike-me-cd-loop.mp4'),
+                poster: assetUrl('images/motion_posters/giselle-unlike-me-cd-loop-poster.webp'),
+            },
+            {
+                label: 'Extended Edit',
+                video: assetUrl('images/motion_posters/giselle-unlike-me-extended-edit.mp4'),
+                poster: assetUrl('images/motion_posters/giselle-unlike-me-extended-edit-poster.webp'),
+            },
+        ],
+        description: `A motion poster built around Giselle of aespa, pairing high-contrast cobalt-blue portraits with a rotating CD that doubles as the typographic centerpiece. The composition alternates between halftone, starburst, and cut-out treatments of her portraits while the disc cycles through UNLIKE ME, UNBOUND, and LIKE ME to reinforce the theme of defining an identity outside expectation.
+
+        The blue, white, and black palette keeps every frame graphic and immediate. The disc carries the narrative around its rim — a statement about creating your own frequency and standing apart from everything that tries to make you the same — and its rotation gives the otherwise static portraits a sense of rhythm and motion.
+
+        This personal motion design project explores how editorial poster composition, duotone image treatment, and kinetic typography can be combined into a short, loopable piece with the feel of an album cover in motion.`
     }
 ]
