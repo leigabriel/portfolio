@@ -15,7 +15,7 @@ dist-ssr
 # Environment and local-only tooling. These stay on disk but are not committed.
 .env
 .env.*
-docs/
+assets/
 scripts/
 supabase/
 
