@@ -78,6 +78,7 @@ let canvas = null
 let program = null
 let uniforms = null
 let active = null
+const hostSessions = new WeakMap()
 
 function compile(type, source) {
     const shader = gl.createShader(type)
@@ -88,16 +89,10 @@ function compile(type, source) {
 
 function setup() {
     if (gl) return true
+    // Off-screen render target shared by every hovered image. Each session copies
+    // the finished frame into its own 2D canvas, so one image can fade out while
+    // the next one fades in.
     canvas = document.createElement('canvas')
-    canvas.setAttribute('aria-hidden', 'true')
-    Object.assign(canvas.style, {
-        position: 'absolute',
-        inset: '0',
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        zIndex: '2',
-    })
     gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false })
     if (!gl) return false
 
@@ -163,9 +158,10 @@ function loadTexture(url) {
 
 function finish(session) {
     session.img.style.visibility = session.prevVisibility
-    if (canvas && canvas.parentNode === session.host) session.host.removeChild(canvas)
+    if (session.view.parentNode === session.host) session.host.removeChild(session.view)
     if (session.prevPosition) session.host.style.position = session.prevPosition
     if (active === session) active = null
+    if (hostSessions.get(session.host) === session) hostSessions.delete(session.host)
 }
 
 function frame(session) {
@@ -195,8 +191,8 @@ function frame(session) {
     const imgRect = session.img.getBoundingClientRect()
     if (!hostRect.width || !hostRect.height) return
 
-    if (canvas.parentNode !== session.host) {
-        session.host.appendChild(canvas)
+    if (session.view.parentNode !== session.host) {
+        session.host.appendChild(session.view)
         session.img.style.visibility = 'hidden'
     }
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR)
@@ -220,21 +216,24 @@ function frame(session) {
     gl.uniform1f(uniforms.uTime, (performance.now() - session.start) / 1000)
     gl.uniform1f(uniforms.uContain, session.contain ? 1 : 0)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+
+    if (session.view.width !== w || session.view.height !== h) {
+        session.view.width = w
+        session.view.height = h
+    }
+    session.ctx.clearRect(0, 0, w, h)
+    session.ctx.drawImage(canvas, 0, 0)
 }
 
 function begin(host, event) {
     const img = host.querySelector('img')
     if (!img || !img.currentSrc) return
-    if (active && active.host === host) {
-        active.hovering = true
+    // Coming back to an image that is still easing out: pick it up where it is.
+    const existing = hostSessions.get(host)
+    if (existing && !existing.dead) {
+        existing.hovering = true
+        active = existing
         return
-    }
-    // One canvas is shared, so hand it over cleanly: the previous image is
-    // restored right away instead of fading out while the canvas moves.
-    if (active) {
-        active.dead = true
-        cancelAnimationFrame(active.raf)
-        finish(active)
     }
 
     const entry = loadTexture(img.currentSrc)
@@ -242,7 +241,19 @@ function begin(host, event) {
 
     const rect = host.getBoundingClientRect()
     const hostPosition = getComputedStyle(host).position
+    const view = document.createElement('canvas')
+    view.setAttribute('aria-hidden', 'true')
+    Object.assign(view.style, {
+        position: 'absolute',
+        inset: '0',
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        zIndex: '2',
+    })
     const session = {
+        view,
+        ctx: view.getContext('2d'),
         host,
         img,
         entry,
@@ -260,6 +271,7 @@ function begin(host, event) {
     }
     if (hostPosition === 'static') host.style.position = 'relative'
     active = session
+    hostSessions.set(host, session)
     session.raf = requestAnimationFrame(() => frame(session))
 }
 
@@ -282,9 +294,11 @@ export function initLiquidHover() {
     })
 
     document.addEventListener('pointerout', (event) => {
-        if (!active) return
+        const host = event.target.closest?.('[data-liquid]')
+        const session = host && hostSessions.get(host)
+        if (!session) return
         const to = event.relatedTarget
-        if (to && active.host.contains(to)) return
-        if (event.target.closest?.('[data-liquid]') === active.host) active.hovering = false
+        if (to && host.contains(to)) return
+        session.hovering = false
     })
 }
