@@ -56,36 +56,7 @@ export default function Featured({ navigate }) {
                         },
                     }
                 )
-
-                gsap.fromTo(
-                    grid.querySelectorAll('img'),
-                    { scale: 1.2 },
-                    {
-                        scale: 1.12,
-                        ease: 'none',
-                        stagger: 0.04,
-                        scrollTrigger: {
-                            trigger: grid,
-                            start: 'top 95%',
-                            end: 'top 55%',
-                            scrub: 0.55,
-                        },
-                    }
-                )
             }
-
-            // Images are oversized inside their masks and drift against the scroll.
-            grid?.querySelectorAll('[data-featured-tile]').forEach((tile, i) => {
-                gsap.fromTo(
-                    tile.querySelector('img'),
-                    { yPercent: i % 2 ? -5 : -8 },
-                    {
-                        yPercent: i % 2 ? 5 : 8,
-                        ease: 'none',
-                        scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-                    }
-                )
-            })
 
             const task = section.querySelector('[data-featured-task]')
             if (task) {
@@ -160,7 +131,7 @@ export default function Featured({ navigate }) {
                                 loading={index < 3 ? 'eager' : 'lazy'}
                                 decoding="async"
                                 draggable={false}
-                                className="block aspect-[4/5] w-full select-none object-cover object-center"
+                                className="block aspect-[3/4] w-full select-none object-contain object-center"
                             />
                         </li>
                     ))}
