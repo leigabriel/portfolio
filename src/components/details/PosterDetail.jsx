@@ -20,7 +20,7 @@ export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
     if (!poster) return null
 
     return (
-        <main ref={pageRef} className="bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
+        <main ref={pageRef} className="page-cursor bg-white min-h-screen text-black flex flex-col overflow-x-hidden">
 
             <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="dark" />
 
@@ -54,7 +54,7 @@ export default function PosterDetail({ setIsMenuOpen, navigate, poster }) {
                         </div>
                     </div>
 
-                    <div data-clip data-liquid className="w-full lg:w-[55%] shrink-0 overflow-hidden cursor-zoom-in" role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${poster.title}`}>
+                    <div data-clip data-liquid className="w-full lg:w-[55%] shrink-0 overflow-hidden " role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${poster.title}`}>
                         <img
                             src={poster.img}
                             decoding="async"

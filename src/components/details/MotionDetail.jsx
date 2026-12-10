@@ -20,7 +20,7 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
     if (!project) return null
 
     return (
-        <main ref={pageRef} className="keep-scheme bg-[#212121] min-h-screen text-white flex flex-col overflow-x-hidden">
+        <main ref={pageRef} className="page-cursor keep-scheme bg-[#212121] min-h-screen text-white flex flex-col overflow-x-hidden">
 
             <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="light" />
 
@@ -52,7 +52,7 @@ export default function MotionDetail({ setIsMenuOpen, navigate, project }) {
                         </div>
                     </div>
 
-                    <div data-clip className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden cursor-zoom-in" role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${project.title}`}>
+                    <div data-clip className="w-full lg:w-[55%] shrink-0 self-end lg:self-auto overflow-hidden " role="button" tabIndex={0} onClick={openLightbox} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(event) } }} aria-label={`Enlarge ${project.title}`}>
                         <video
                             src={project.video}
                             poster={project.poster}
