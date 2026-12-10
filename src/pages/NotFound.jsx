@@ -1,12 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
-import Header from '../components/layout/Header'
+import { useEffect } from 'react'
 import WorksKeychain from '../components/works/WorksKeychain'
 import { assetUrl } from '../lib/assets'
 
-export default function NotFound({ navigate, setIsMenuOpen }) {
-    const [workchainReady, setWorkchainReady] = useState(false)
-    const handleWorkchainLoad = useCallback(() => setWorkchainReady(true), [])
-
+export default function NotFound({ navigate }) {
     useEffect(() => {
         const previous = document.title
         document.title = '404 Not Found | Lei Gabriel'
@@ -16,51 +12,36 @@ export default function NotFound({ navigate, setIsMenuOpen }) {
     }, [])
 
     return (
-        <main className="relative flex min-h-dvh flex-col bg-white text-black overflow-hidden">
-            <style>{`
-                .notfound-code {
-                    font-size: clamp(6.5rem, 30vw, 24rem);
-                    line-height: 0.8;
-                    letter-spacing: -0.04em;
-                }
+        <main className="keep-scheme relative flex min-h-dvh flex-col items-center overflow-hidden bg-[#ffff00] text-[#000]">
+            <h1 className="sr-only">404 &mdash; Page not found</h1>
 
-                .notfound-zero {
-                    width: 0.78em;
-                    height: 1.05em;
-                }
-            `}</style>
+            {/* The keychain hangs from the top centre of the screen. */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none relative z-0 h-[clamp(14rem,42vh,26rem)] w-[min(78vw,22rem)] shrink-0"
+            >
+                <WorksKeychain src={assetUrl('models/workchain.glb')} className="inset-0 h-full w-full" />
+            </div>
 
-            <Header setIsMenuOpen={setIsMenuOpen} navigate={navigate} variant="dark" />
+            <div className="font-mono-custom flex w-full flex-1 items-start justify-center px-6 pb-16 sm:px-8">
+                <div className="flex w-full max-w-[19rem] flex-col gap-6 text-[13px] font-bold uppercase leading-snug tracking-[0.02em] sm:max-w-[21rem] sm:text-sm">
+                    <p className="m-0 text-[clamp(1.6rem,4vw,2.4rem)] leading-none">:(</p>
 
-            <div className="flex flex-1 flex-col items-center justify-center gap-[clamp(2rem,5vh,3.5rem)] px-5 sm:px-8">
-                <h1 className="sr-only">404 &mdash; Page not found</h1>
+                    <p className="m-0 text-[#000]/45">404</p>
 
-                <div
-                    aria-hidden="true"
-                    className="notfound-code font-mono-custom flex items-center justify-center"
-                >
-                    <span>4</span>
-                    <span className="notfound-zero relative inline-block shrink-0">
-                        <span
-                            className={`absolute inset-0 flex items-center justify-center leading-none transition-opacity duration-300 ${
-                                workchainReady ? 'opacity-0' : 'opacity-100'
-                            }`}
-                        >
-                            0
-                        </span>
-                        <WorksKeychain
-                            src={assetUrl('models/workchain.glb')}
-                            onLoad={handleWorkchainLoad}
-                            zoom={1.38}
-                            className="inset-0 h-full w-full"
-                        />
-                    </span>
-                    <span>4</span>
+                    <p className="m-0 text-balance">
+                        We couldn&rsquo;t find this page. The link might be wrong or the page was deleted.
+                        Let&rsquo;s go home
+                    </p>
+
+                    <button
+                        type="button"
+                        onClick={() => navigate('home')}
+                        className="-ml-1 w-fit cursor-pointer border-none bg-transparent px-1 py-1 text-left font-bold uppercase tracking-[0.02em] text-[#000] transition-colors duration-300 hover:bg-[#000] hover:text-[#ffff00]"
+                    >
+                        Home
+                    </button>
                 </div>
-
-                <p className="max-w-[36ch] text-balance text-center font-mono-custom text-[11px] leading-relaxed tracking-[0.12em] text-black/55 sm:text-xs">
-                    This page doesn&rsquo;t exist. Let&rsquo;s take you somewhere that does.
-                </p>
             </div>
         </main>
     )
